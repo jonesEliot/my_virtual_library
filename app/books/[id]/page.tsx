@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getbook } from "@/lib/books";
+import { deleteTask, getbook } from "@/lib/books";
+import Button from "@/components/Button";
 export const instant = false;
 
 type editboolProps = {
@@ -10,9 +11,15 @@ export default async function editbook(props: editboolProps) {
   const { id } = await props.params;
   const book = await getbook(id);
   if (!book) notFound();
-  return (
+  return (<>
     <h1>
       {book.title} — {book.autor}
     </h1>
+    <form action={deleteTask.bind(null, id)}>
+        <Button>
+            supprimer
+        </Button>    
+    </form>
+    </>
   );
 }

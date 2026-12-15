@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-const books: {
+let books: {
   id: string;
   title: string;
   autor: string;
@@ -26,7 +26,7 @@ export async function Creatbook(form: FormData) {
 
 export async function ModifyBook(id: string) {}
 
-export async function deleteTask(id: number) {
-  books.splice(id, 1); // supprime 1 élément à la position id
-  redirect((await headers()).get("referer") ?? "/");
+export async function deleteTask(id: string) {
+  books = books.filter(book => book.id !== id)
+  redirect('/')
 }
