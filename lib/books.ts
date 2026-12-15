@@ -2,31 +2,30 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { db } from "@/db";
+import { bookstable } from "@/db/schema";
+import { eq } from 'drizzle-orm'
 
-let books: {
-  id: string;
-  title: string;
-  autor: string;
-}[] = [];
+
+
 export async function getbooks() {
-  return books;
+  return await db.select().from(bookstable)
 }
 
 export async function getbook(id: string) {
-  return books.find((book) => book.id === id);
+  return await db.select().from(bookstable).where(eq(bookstable.id, id))
 }
 
 export async function Creatbook(form: FormData) {
-  books.push({
-    id: crypto.randomUUID(),
-    title: String(form.get("title")),
-    autor: String(form.get("autor")),
-  });
+  await db.insert(bookstable).values({
+    title: String(form.get('title')),
+    autor: String(form.get('autor'))
+  })
 }
 
 export async function ModifyBook(id: string) {}
 
 export async function deleteTask(id: string) {
-  books = books.filter(book => book.id !== id)
-  redirect('/')
+  await db.delete(bookstable).where(eq(bookstable.id, id))
+  redirect((await headers()).get('referer') ?? '/')
 }
