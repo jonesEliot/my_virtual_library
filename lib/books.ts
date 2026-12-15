@@ -8,12 +8,14 @@ import { eq } from 'drizzle-orm'
 
 
 
+
 export async function getbooks() {
   return await db.select().from(bookstable)
 }
 
 export async function getbook(id: string) {
-  return await db.select().from(bookstable).where(eq(bookstable.id, id))
+    const [book] = await db.select({ title: bookstable.title, autor: bookstable.autor }).from(bookstable).where(eq(bookstable.id, id))
+    return book;
 }
 
 export async function Creatbook(form: FormData) {
@@ -21,11 +23,12 @@ export async function Creatbook(form: FormData) {
     title: String(form.get('title')),
     autor: String(form.get('autor'))
   })
+  redirect('/')
 }
 
 export async function ModifyBook(id: string) {}
 
-export async function deleteTask(id: string) {
+export async function deleteBook(id: string) {
   await db.delete(bookstable).where(eq(bookstable.id, id))
   redirect((await headers()).get('referer') ?? '/')
 }

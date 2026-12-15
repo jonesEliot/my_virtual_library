@@ -1,6 +1,7 @@
 import Booksbox from "@/components/Booksbox";
 import { getbooks } from "@/lib/books";
 import Link from "next/link";
+export const instant = false;
 
 export default async function Home() {
   const books = await getbooks();

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { deleteTask, getbook } from "@/lib/books";
+import { deleteBook, getbook } from "@/lib/books";
 import Button from "@/components/Button";
 export const instant = false;
 
@@ -15,7 +15,7 @@ export default async function editbook(props: editboolProps) {
     <h1>
       {book.title} — {book.autor}
     </h1>
-    <form action={deleteTask.bind(null, id)}>
+    <form action={deleteBook.bind(null, id)}>
         <Button>
             supprimer
         </Button>    
