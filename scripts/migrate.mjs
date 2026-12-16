@@ -20,7 +20,7 @@ async function runMigrations() {
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     const pool = new Pool({ connectionString });
     try {
-      const db = drizzle(pool);
+      const db = drizzle({ client: pool });
       await migrate(db, { migrationsFolder: "./drizzle" });
       console.log("[migrate] Drizzle migrations applied successfully.");
       await pool.end();
