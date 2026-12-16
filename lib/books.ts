@@ -26,7 +26,9 @@ export async function Creatbook(form: FormData) {
   redirect('/')
 }
 
-export async function ModifyBook(id: string) {}
+export async function ModifyBook(id: string, title: string) {
+    db.update(bookstable).set({ title }).where(eq(bookstable.id, id))
+}
 
 export async function deleteBook(id: string) {
   await db.delete(bookstable).where(eq(bookstable.id, id))
