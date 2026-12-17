@@ -1,7 +1,7 @@
 import { boolean, pgTable, text, uuid } from 'drizzle-orm/pg-core'
 
-export const bookstable = pgTable('books', {
+export const bookstable = pgTable('article', {
     id: uuid().defaultRandom().primaryKey(),
     title: text().notNull(),
-    autor: text().notNull(),
+    description: text().notNull(),
 })

@@ -1,0 +1,67 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "cd860b1d-6e1e-4ee4-8e3e-817e8ae397d8",
+  "prevIds": [
+    "3b3daab1-9093-44c9-a49b-4772902842ec"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "books"
+      ],
+      "writes": [
+        "s|tbl|public.books",
+        "n|tbl|public.books",
+        "n|rel|public.books",
+        "n|type|public.books",
+        "s|tbl|public.article",
+        "n|tbl|public.article",
+        "n|rel|public.article",
+        "n|type|public.article"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "article",
+        "autor"
+      ],
+      "writes": [
+        "s|col|public.article.autor",
+        "n|col|public.article.autor",
+        "s|col|public.article.description",
+        "n|col|public.article.description"
+      ],
+      "reads": [
+        "n|tbl|public.article",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "tables\u0000[\"public\",\"books\"]",
+      "set": {
+        "name": "article"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"article\",\"autor\"]",
+      "set": {
+        "name": "description"
+      }
+    }
+  ]
+}
