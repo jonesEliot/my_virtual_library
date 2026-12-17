@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b8ccf057-a0f7-4721-8c82-c10c63a69760",
+  "prevIds": [
+    "f36faea2-855c-4c5b-b8f7-2ed90917b640"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "article",
+        "created_at"
+      ],
+      "writes": [
+        "s|col|public.article.created_at",
+        "n|col|public.article.created_at",
+        "e|col|public.article.created_at"
+      ],
+      "reads": [
+        "n|tbl|public.article",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "article",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

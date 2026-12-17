@@ -4,7 +4,7 @@ import Button from "@/components/Button";
 export const instant = false;
 
 type editboolProps = {
-  params: Promise<{ id: number }>;
+  params: Promise<{ id: string }>;
 };
 
 export default async function editarticle(props: editboolProps) {
