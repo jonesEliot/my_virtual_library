@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f36faea2-855c-4c5b-b8f7-2ed90917b640",
+  "prevIds": [
+    "cd860b1d-6e1e-4ee4-8e3e-817e8ae397d8"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "article",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|public.article.id.default",
+        "s|colprop|public.article.id.type"
+      ],
+      "reads": [
+        "n|tbl|public.article",
+        "n|sch|public",
+        "n|col|public.article.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"article\",\"id\"]",
+      "set": {
+        "type": "serial",
+        "default": null
+      }
+    }
+  ]
+}
