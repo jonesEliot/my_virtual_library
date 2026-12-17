@@ -10,7 +10,7 @@ export default async function Home() {
       <ul>
         {books.map((books) => (
           <li key={books.id}>
-            <Booksbox title={books.title} auteur={books.autor}>
+            <Booksbox title={books.title} auteur={books.description}>
               <Link href={`/books/${books.id}`}>view</Link>
             </Booksbox>
           </li>
