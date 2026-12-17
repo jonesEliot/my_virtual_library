@@ -1,4 +1,4 @@
-import Booksbox from "@/components/Booksbox";
+import Articlebox from "@/components/Booksbox";
 import { getarticles } from "@/lib/books";
 import Link from "next/link";
 export const instant = false;
@@ -10,9 +10,9 @@ export default async function Home() {
       <ul>
         {articles.map((articles) => (
           <li key={articles.id}>
-            <Booksbox title={articles.title} auteur={articles.description}>
+            <Articlebox title={articles.title} description={articles.description}>
               <Link href={`/books/${articles.id}`}>view</Link>
-            </Booksbox>
+            </Articlebox>
           </li>
         ))}
       </ul>

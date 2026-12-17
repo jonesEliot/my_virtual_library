@@ -7,13 +7,13 @@ type editboolProps = {
   params: Promise<{ id: string }>;
 };
 
-export default async function editbook(props: editboolProps) {
+export default async function editarticle(props: editboolProps) {
   const { id } = await props.params;
-  const book = await getarticle(id);
-  if (!book) notFound();
+  const article = await getarticle(id);
+  if (!article) notFound();
   return (<>
     <h1>
-      {book.title} — {book.autor}
+      {article.title} — {article.description}
     </h1>
     <form action={DeleteArticle.bind(null, id)}>
         <Button>
