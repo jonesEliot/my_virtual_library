@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4793061e-5fda-47ac-8c01-a1559033f487",
+  "prevIds": [
+    "220cccdd-d8ca-41fb-aa16-5205486a6e63"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "article",
+        "price"
+      ],
+      "writes": [
+        "s|col|public.article.price",
+        "n|col|public.article.price",
+        "e|col|public.article.price"
+      ],
+      "reads": [
+        "n|tbl|public.article",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "article",
+        "name": "price",
+        "type": "serial",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

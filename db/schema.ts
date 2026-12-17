@@ -7,6 +7,8 @@ export const articlestable = pgTable('article', {
     createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),
+    price: serial('price')
+    
 
 
 })
