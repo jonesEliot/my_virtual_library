@@ -8,14 +8,14 @@ export default function NavBar() {
           href="/"
           className="w-32 bg-amber-400 text-center p-4 m-4 rounded-md hover:bg-amber-200"
         >
-          Library
+          Article
         </Link>
 
         <Link
           href="/books/new"
           className="w-32 bg-amber-400 text-center p-4 m-4 rounded-md  hover:bg-amber-200"
         >
-          add new book
+          add new article
         </Link>
       </nav>
     </>

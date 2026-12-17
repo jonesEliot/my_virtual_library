@@ -1,17 +1,17 @@
 import Booksbox from "@/components/Booksbox";
-import { getbooks } from "@/lib/books";
+import { getarticles } from "@/lib/books";
 import Link from "next/link";
 export const instant = false;
 
 export default async function Home() {
-  const books = await getbooks();
+  const articles = await getarticles();
   return (
     <div>
       <ul>
-        {books.map((books) => (
-          <li key={books.id}>
-            <Booksbox title={books.title} auteur={books.description}>
-              <Link href={`/books/${books.id}`}>view</Link>
+        {articles.map((articles) => (
+          <li key={articles.id}>
+            <Booksbox title={articles.title} auteur={articles.description}>
+              <Link href={`/books/${articles.id}`}>view</Link>
             </Booksbox>
           </li>
         ))}
